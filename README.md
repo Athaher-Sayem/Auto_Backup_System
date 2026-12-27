@@ -4,6 +4,21 @@ Back up folders, prove that the copy is good, and get the files back. Works on W
 
 [![CI](https://github.com/Athaher-Sayem/Auto_Backup_System/actions/workflows/ci.yml/badge.svg)](https://github.com/Athaher-Sayem/Auto_Backup_System/actions/workflows/ci.yml)
 
+## How it fits together
+
+```mermaid
+flowchart TD
+    F[Folders] --> R[autobackup run]
+    R --> A[New .tar.gz with checksums]
+    A --> V{Every file reads back the same?}
+    V -->|no| E[Error, old backups stay]
+    V -->|yes| K[Keep the newest 20]
+    K --> S[autobackup restore]
+    S --> N{Folder empty and paths safe?}
+    N -->|yes| O[Files are back]
+    N -->|no| X[Refused]
+```
+
 ## Use it
 
 Needs Python 3.12. It uses nothing outside the standard library.
