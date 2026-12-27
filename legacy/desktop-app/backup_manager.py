@@ -181,7 +181,9 @@ class BackupEngine:
         dest.mkdir(parents=True,exist_ok=True)
         comp=cfg.get("compression","gz")
         excludes=cfg.get("exclude_patterns",[])
-        incr=cfg.get("incremental",False)
+        # Always a full backup: old ones are deleted by age, so a chain of partial
+        # backups would lose its only complete copy.
+        incr=False
         do_verify=cfg.get("verify_after",False)
         if self.on_start: self.on_start()
         ts=datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
