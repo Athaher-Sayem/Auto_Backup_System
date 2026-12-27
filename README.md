@@ -52,3 +52,7 @@ My first version, in [`legacy/`](legacy), had an "incremental" mode that saved o
 pip install -e ".[dev]"
 pytest
 ```
+
+## Licence
+
+[MIT](LICENSE).
