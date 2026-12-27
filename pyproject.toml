@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autobackup-sayem"
+version = "1.0.0"
+description = "Back up folders, prove that the copy is good, and get the files back."
+readme = "README.md"
+requires-python = ">=3.12"
+
+[project.scripts]
+autobackup = "autobackup.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["autobackup"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["legacy"]
